@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import '../../../core/localization/l10n_extension.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -17,7 +16,8 @@ class _CountButtonState extends State<CountButton> {
 
   void _onTapDown(TapDownDetails details) {
     if (widget.onTap == null) return;
-    HapticFeedback.lightImpact();
+    // Haptics come from the counter provider, which honours the
+    // "Counting vibration" setting.
     setState(() => _isPressed = true);
   }
 

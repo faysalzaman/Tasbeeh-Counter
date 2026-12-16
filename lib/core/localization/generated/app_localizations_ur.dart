@@ -264,9 +264,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get rateApp => 'ایپ کی درجہ بندی';
 
   @override
-  String get checkForUpdates => 'اپ ڈیٹس چیک کریں';
-
-  @override
   String get privacyPolicy => 'پرائیویسی پالیسی';
 
   @override
@@ -321,12 +318,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get couldNotOpenReview => 'جائزہ کھولنے میں ناکام';
-
-  @override
-  String get onLatestVersion => 'آپ تازہ ترین ورژن پر ہیں';
-
-  @override
-  String get couldNotCheckUpdates => 'اپ ڈیٹس چیک کرنے میں ناکام';
 
   @override
   String get validationRequired => 'یہ فیلڈ ضروری ہے';

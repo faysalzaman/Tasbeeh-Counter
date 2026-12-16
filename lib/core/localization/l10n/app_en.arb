@@ -98,7 +98,6 @@
 
   "app": "App",
   "rateApp": "Rate App",
-  "checkForUpdates": "Check for Updates",
   "privacyPolicy": "Privacy Policy",
   "about": "About",
   "version": "Version",
@@ -119,8 +118,6 @@
   "chooseLanguageSubtitle": "Select your preferred language for the app",
 
   "couldNotOpenReview": "Could not open review",
-  "onLatestVersion": "You are on the latest version",
-  "couldNotCheckUpdates": "Could not check for updates",
 
   "validationRequired": "This field is required",
   "validationNumber": "Please enter a valid number",

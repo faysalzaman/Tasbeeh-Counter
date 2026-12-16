@@ -604,12 +604,6 @@ abstract class AppLocalizations {
   /// **'Rate App'**
   String get rateApp;
 
-  /// No description provided for @checkForUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Check for Updates'**
-  String get checkForUpdates;
-
   /// No description provided for @privacyPolicy.
   ///
   /// In en, this message translates to:
@@ -711,18 +705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open review'**
   String get couldNotOpenReview;
-
-  /// No description provided for @onLatestVersion.
-  ///
-  /// In en, this message translates to:
-  /// **'You are on the latest version'**
-  String get onLatestVersion;
-
-  /// No description provided for @couldNotCheckUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not check for updates'**
-  String get couldNotCheckUpdates;
 
   /// No description provided for @validationRequired.
   ///

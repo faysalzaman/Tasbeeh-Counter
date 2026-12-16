@@ -266,9 +266,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateApp => 'Rate App';
 
   @override
-  String get checkForUpdates => 'Check for Updates';
-
-  @override
   String get privacyPolicy => 'Privacy Policy';
 
   @override
@@ -323,12 +320,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldNotOpenReview => 'Could not open review';
-
-  @override
-  String get onLatestVersion => 'You are on the latest version';
-
-  @override
-  String get couldNotCheckUpdates => 'Could not check for updates';
 
   @override
   String get validationRequired => 'This field is required';

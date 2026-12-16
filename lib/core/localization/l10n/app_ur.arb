@@ -84,7 +84,6 @@
   "languageSystem": "سسٹم",
   "app": "ایپ",
   "rateApp": "ایپ کی درجہ بندی",
-  "checkForUpdates": "اپ ڈیٹس چیک کریں",
   "privacyPolicy": "پرائیویسی پالیسی",
   "about": "ایپ کے بارے میں",
   "version": "ورژن",
@@ -102,8 +101,6 @@
   "chooseLanguage": "زبان منتخب کریں",
   "chooseLanguageSubtitle": "ایپ کے لیے اپنی پسندیدہ زبان منتخب کریں",
   "couldNotOpenReview": "جائزہ کھولنے میں ناکام",
-  "onLatestVersion": "آپ تازہ ترین ورژن پر ہیں",
-  "couldNotCheckUpdates": "اپ ڈیٹس چیک کرنے میں ناکام",
 
   "validationRequired": "یہ فیلڈ ضروری ہے",
   "validationNumber": "براہ کرم ایک درست نمبر درج کریں",

@@ -264,9 +264,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rateApp => 'قيم التطبيق';
 
   @override
-  String get checkForUpdates => 'التحقق من التحديثات';
-
-  @override
   String get privacyPolicy => 'سياسة الخصوصية';
 
   @override
@@ -320,12 +317,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get couldNotOpenReview => 'تعذر فتح المراجعة';
-
-  @override
-  String get onLatestVersion => 'أنت على أحدث إصدار';
-
-  @override
-  String get couldNotCheckUpdates => 'تعذر التحقق من التحديثات';
 
   @override
   String get validationRequired => 'هذا الحقل مطلوب';

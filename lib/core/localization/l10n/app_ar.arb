@@ -84,7 +84,6 @@
   "languageSystem": "النظام",
   "app": "التطبيق",
   "rateApp": "قيم التطبيق",
-  "checkForUpdates": "التحقق من التحديثات",
   "privacyPolicy": "سياسة الخصوصية",
   "about": "حول",
   "version": "الإصدار",
@@ -102,8 +101,6 @@
   "chooseLanguage": "اختر اللغة",
   "chooseLanguageSubtitle": "اختر لغتك المفضلة للتطبيق",
   "couldNotOpenReview": "تعذر فتح المراجعة",
-  "onLatestVersion": "أنت على أحدث إصدار",
-  "couldNotCheckUpdates": "تعذر التحقق من التحديثات",
 
   "validationRequired": "هذا الحقل مطلوب",
   "validationNumber": "يرجى إدخال رقم صحيح",
