@@ -12,6 +12,6 @@
     "statusBar.noFolderBackground": "#594905",
     "statusBar.noFolderForeground": "#FEFBEC"
   },
-    "dart.flutterSdkPath": "/Users/faysalzaman/.puro/envs/3.47.1/flutter",
-    "dart.sdkPath": "/Users/faysalzaman/.puro/envs/3.47.1/flutter/bin/cache/dart-sdk"
+    "dart.flutterSdkPath": "/Users/faysalzaman/.puro/envs/3.50.1/flutter",
+    "dart.sdkPath": "/Users/faysalzaman/.puro/envs/3.50.1/flutter/bin/cache/dart-sdk"
 }

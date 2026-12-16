@@ -10,6 +10,7 @@
 analyzer:
   exclude:
     - build/**
+    - lib/core/localization/generated/**
     - android/**
     - ios/**
     - web/**
