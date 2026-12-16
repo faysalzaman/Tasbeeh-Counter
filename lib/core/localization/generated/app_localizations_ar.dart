@@ -460,4 +460,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get couldNotOpenLink => 'تعذر فتح الرابط';
+
+  @override
+  String get updateDownloaded => 'تم تنزيل تحديث جديد.';
+
+  @override
+  String get restartToUpdate => 'إعادة التشغيل';
 }

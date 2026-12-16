@@ -166,5 +166,7 @@
   "typeQuran": "Quran",
 
   "notificationReminderBody": "It's time for your dhikr: {name}",
-  "couldNotOpenLink": "Could not open the link"
+  "couldNotOpenLink": "Could not open the link",
+  "updateDownloaded": "An update has been downloaded.",
+  "restartToUpdate": "Restart"
 }

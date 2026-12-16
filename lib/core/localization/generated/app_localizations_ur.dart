@@ -460,4 +460,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get couldNotOpenLink => 'لنک کھولنے میں مسئلہ';
+
+  @override
+  String get updateDownloaded => 'ایک نئی اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے۔';
+
+  @override
+  String get restartToUpdate => 'دوبارہ شروع کریں';
 }

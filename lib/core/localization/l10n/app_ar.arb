@@ -149,5 +149,7 @@
   "typeQuran": "قرآن",
 
   "notificationReminderBody": "حان وقت ذكرك: {name}",
-  "couldNotOpenLink": "تعذر فتح الرابط"
+  "couldNotOpenLink": "تعذر فتح الرابط",
+  "updateDownloaded": "تم تنزيل تحديث جديد.",
+  "restartToUpdate": "إعادة التشغيل"
 }

@@ -957,6 +957,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open the link'**
   String get couldNotOpenLink;
+
+  /// No description provided for @updateDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'An update has been downloaded.'**
+  String get updateDownloaded;
+
+  /// No description provided for @restartToUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get restartToUpdate;
 }
 
 class _AppLocalizationsDelegate

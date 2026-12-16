@@ -12,6 +12,7 @@ import 'providers/settings_provider.dart';
 import 'providers/dhikr_provider.dart';
 import 'providers/counter_provider.dart';
 import 'core/notifications/notification_service.dart';
+import 'core/update/app_update_service.dart';
 import 'router/app_router.dart';
 
 class TasbeehCounterApp extends ConsumerStatefulWidget {
@@ -48,6 +49,10 @@ class _TasbeehCounterAppState extends ConsumerState<TasbeehCounterApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _startRolloverTimer();
+    AppUpdateService().onFlexibleUpdateDownloaded = _showUpdateReadyPrompt;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppUpdateService().checkForUpdate();
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted || !ref.read(settingsProvider).reminderNotifications) return;
       // Default azkaar also need exact-alarm access for reminders on time.
@@ -66,6 +71,32 @@ class _TasbeehCounterAppState extends ConsumerState<TasbeehCounterApp>
     });
   }
 
+  bool _updatePromptVisible = false;
+
+  /// Offers to install a flexible update that finished downloading.
+  void _showUpdateReadyPrompt() {
+    if (!mounted || _updatePromptVisible) return;
+    final context = appRouter.routerDelegate.navigatorKey.currentContext;
+    if (context == null) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) return;
+    final l10n = AppLocalizations.of(context);
+    _updatePromptVisible = true;
+    messenger
+        .showSnackBar(
+          SnackBar(
+            content: Text(l10n.updateDownloaded),
+            persist: true,
+            action: SnackBarAction(
+              label: l10n.restartToUpdate,
+              onPressed: AppUpdateService().completeFlexibleUpdate,
+            ),
+          ),
+        )
+        .closed
+        .then((_) => _updatePromptVisible = false);
+  }
+
   Future<void> _syncReminders() async {
     await ref.read(counterStateProvider.notifier).refreshExpiredSchedules();
     if (!mounted) return;
@@ -80,6 +111,7 @@ class _TasbeehCounterAppState extends ConsumerState<TasbeehCounterApp>
     if (state == AppLifecycleState.resumed) {
       _startRolloverTimer();
       _syncReminders();
+      AppUpdateService().checkForUpdate();
     } else {
       _rolloverTimer?.cancel();
     }

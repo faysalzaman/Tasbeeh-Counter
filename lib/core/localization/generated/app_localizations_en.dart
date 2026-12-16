@@ -463,4 +463,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldNotOpenLink => 'Could not open the link';
+
+  @override
+  String get updateDownloaded => 'An update has been downloaded.';
+
+  @override
+  String get restartToUpdate => 'Restart';
 }

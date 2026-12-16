@@ -149,5 +149,7 @@
   "typeQuran": "قرآن",
 
   "notificationReminderBody": "آپ کا ذکر کا وقت ہو گیا ہے: {name}",
-  "couldNotOpenLink": "لنک کھولنے میں مسئلہ"
+  "couldNotOpenLink": "لنک کھولنے میں مسئلہ",
+  "updateDownloaded": "ایک نئی اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے۔",
+  "restartToUpdate": "دوبارہ شروع کریں"
 }
