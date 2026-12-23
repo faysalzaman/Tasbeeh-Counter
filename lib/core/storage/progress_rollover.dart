@@ -11,10 +11,15 @@ DhikrProgress? rolledOverProgress(
 ) {
   var schedule = progress.scheduleEnum;
   if (schedule == null) {
-    final remindersEnabled = progress.reminderTime?.isNotEmpty == true
-        ? progress.reminderEnabled
-        : dhikr.isCustom || dhikr.reminderEnabled;
-    if (!remindersEnabled) return null;
+    // Built-in azkaar are daily (or Friday) practices whether or not the
+    // user wants a reminder for them. Unscheduled custom wazifas only reset
+    // when they have a daily reminder; otherwise they keep accumulating.
+    if (dhikr.isCustom) {
+      final remindersEnabled = progress.reminderTime?.isNotEmpty == true
+          ? progress.reminderEnabled
+          : true;
+      if (!remindersEnabled) return null;
+    }
     schedule = dhikr.category == DhikrCategory.friday
         ? DhikrSchedule.friday
         : DhikrSchedule.daily;

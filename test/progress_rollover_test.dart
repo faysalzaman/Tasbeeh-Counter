@@ -56,15 +56,39 @@ void main() {
     expect(rolledOverProgress(daily, progress, now), isNull);
   });
 
-  test('unscheduled counter with disabled reminder retains its count', () {
-    final progress = DhikrProgress(
-      id: daily.id,
-      currentCount: 12,
-      reminderEnabled: false,
-      reminderTime: '08:00',
-      lastSessionDate: DateTime(2026, 10, 8),
-    );
-    expect(rolledOverProgress(daily, progress, now), isNull);
+  test(
+    'unscheduled custom wazifa with disabled reminder retains its count',
+    () {
+      final custom = daily.copyWith(isCustom: true);
+      final progress = DhikrProgress(
+        id: daily.id,
+        currentCount: 12,
+        reminderEnabled: false,
+        reminderTime: '08:00',
+        lastSessionDate: DateTime(2026, 10, 8),
+      );
+      expect(rolledOverProgress(custom, progress, now), isNull);
+    },
+  );
+
+  test('default dhikr resets daily even with its reminder off', () {
+    final quiet = daily.copyWith(reminderEnabled: false);
+    for (final progress in [
+      DhikrProgress(
+        id: daily.id,
+        currentCount: 12,
+        lastSessionDate: DateTime(2026, 10, 8),
+      ),
+      DhikrProgress(
+        id: daily.id,
+        currentCount: 12,
+        reminderEnabled: false,
+        reminderTime: '08:00',
+        lastSessionDate: DateTime(2026, 10, 8),
+      ),
+    ]) {
+      expect(rolledOverProgress(quiet, progress, now)!.currentCount, 0);
+    }
   });
 
   test('Friday default resets at next Friday, not the following Saturday', () {

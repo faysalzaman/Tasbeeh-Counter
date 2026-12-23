@@ -17,7 +17,7 @@ import 'package:tesbeeh_counter/core/storage/local_storage.dart';
 void main() {
   group('Default Dhikrs Reminder Configuration', () {
     test(
-      'every default dhikr has reminderEnabled = true and valid reminderTime',
+      'every default dhikr has reminders OFF by default and a valid suggested reminderTime',
       () {
         expect(AppConstants.defaultDhikrs.isNotEmpty, isTrue);
 
@@ -28,8 +28,10 @@ void main() {
           final name = map['name'];
           expect(
             map['reminderEnabled'],
-            isTrue,
-            reason: 'Dhikr "$name" ($id) must have reminderEnabled: true',
+            isFalse,
+            reason:
+                'Dhikr "$name" ($id) must not enable a reminder by default; '
+                'users opt in per dhikr',
           );
           expect(
             map['reminderTime'],
@@ -51,11 +53,11 @@ void main() {
     test('Dhikr model parses reminderEnabled and reminderTime from map', () {
       for (final map in AppConstants.defaultDhikrs) {
         final dhikr = Dhikr.fromMap(Map<String, dynamic>.from(map));
-        expect(dhikr.reminderEnabled, isTrue);
+        expect(dhikr.reminderEnabled, isFalse);
         expect(dhikr.reminderTime, equals(map['reminderTime']));
 
         final serialized = dhikr.toMap();
-        expect(serialized['reminderEnabled'], isTrue);
+        expect(serialized['reminderEnabled'], isFalse);
         expect(serialized['reminderTime'], equals(map['reminderTime']));
       }
     });
@@ -70,13 +72,13 @@ void main() {
 
         final repo = DhikrRepository(_FakeLocalStorage());
 
-        // Case 1: No progress entry (clean install) -> uses defaults
-        expect(repo.isReminderEnabledFor(dhikr, null), isTrue);
+        // Case 1: No progress entry (clean install) -> off, suggested time
+        expect(repo.isReminderEnabledFor(dhikr, null), isFalse);
         expect(repo.getEffectiveReminderTime(dhikr, null), equals('16:30'));
 
-        // Case 2: Progress created by counter increment (no custom reminder time set) -> still uses defaults
+        // Case 2: Counting alone (no reminder preference saved) -> still off
         final incrementProgress = DhikrProgress(id: dhikr.id, currentCount: 5);
-        expect(repo.isReminderEnabledFor(dhikr, incrementProgress), isTrue);
+        expect(repo.isReminderEnabledFor(dhikr, incrementProgress), isFalse);
         expect(
           repo.getEffectiveReminderTime(dhikr, incrementProgress),
           equals('16:30'),
@@ -116,15 +118,22 @@ void main() {
       repo = DhikrRepository(storage, notifications: notifications);
     });
 
+    test('fresh install schedules no reminders at all', () async {
+      await repo.syncAllReminders();
+      expect(notifications.scheduled, isEmpty);
+    });
+
     test(
-      'schedules every default and new custom dhikr at its own time',
+      'only reminders the user turned on are scheduled, each at its own time',
       () async {
         final custom = await repo.createCustomDhikr(name: 'Custom');
         expect(storage.getProgress(custom.id)!.reminderEnabled, isTrue);
         expect(storage.getProgress(custom.id)!.reminderTime, '21:00');
+        final chosen = storage.dhikrs.firstWhere((d) => d.isDefault);
+        await repo.updateDhikrReminder(dhikrId: chosen.id, enabled: true);
         await repo.syncAllReminders();
-        expect(notifications.scheduled.length, storage.dhikrs.length);
-        for (final dhikr in storage.dhikrs) {
+        expect(notifications.scheduled.length, 2);
+        for (final dhikr in [chosen, custom]) {
           final scheduled =
               notifications.scheduled[DhikrRepository.reminderId(dhikr.id)]!;
           expect(scheduled.payload, dhikr.id);
@@ -178,7 +187,7 @@ void main() {
       expect(notifications.scheduled, isEmpty);
       storage.settings = storage.settings.copyWith(reminderNotifications: true);
       await repo.syncAllReminders();
-      expect(notifications.scheduled.length, storage.dhikrs.length);
+      expect(notifications.scheduled.length, 1);
     });
 
     test(
@@ -282,6 +291,10 @@ void main() {
     test(
       'budget preserves default repeats and soonest dated reminders',
       () async {
+        // A user who opted in to every default reminder.
+        for (final dhikr in storage.dhikrs.where((d) => d.isDefault).toList()) {
+          await repo.updateDhikrReminder(dhikrId: dhikr.id, enabled: true);
+        }
         await repo.createCustomDhikr(name: 'Long', numberOfDays: 365);
         expect(notifications.scheduled.length, 64);
         expect(

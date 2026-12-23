@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/constants/app_constants.dart';
 import 'core/localization/generated/app_localizations.dart';
@@ -54,20 +53,11 @@ class _TasbeehCounterAppState extends ConsumerState<TasbeehCounterApp>
       AppUpdateService().checkForUpdate();
     });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted || !ref.read(settingsProvider).reminderNotifications) return;
-      // Default azkaar also need exact-alarm access for reminders on time.
-      if (await NotificationService().areNotificationsEnabled()) {
-        final notifications = NotificationService();
-        if (!await notifications.canScheduleExactAlarms()) {
-          final preferences = await SharedPreferences.getInstance();
-          const key = 'hasRequestedExactAlarmPermission';
-          if (!(preferences.getBool(key) ?? false)) {
-            await preferences.setBool(key, true);
-            await notifications.requestExactAlarmPermission();
-          }
-        }
-        await _syncReminders();
-      }
+      // Always sync: this also cancels reminders that older versions
+      // scheduled by default. Permissions are only requested when the user
+      // turns a reminder on, never here.
+      if (!mounted) return;
+      await _syncReminders();
     });
   }
 

@@ -9,7 +9,6 @@ import '../../core/localization/l10n_extension.dart';
 import '../../models/dhikr.dart';
 import '../../providers/dhikr_provider.dart';
 import '../../providers/settings_provider.dart';
-import '../../core/notifications/notification_service.dart';
 import '../../router/app_router.dart';
 import '../../widgets/custom_buttons.dart';
 import '../../widgets/custom_scaffold.dart';
@@ -948,10 +947,16 @@ class _ReminderSection extends ConsumerWidget {
             ),
             value: isEnabled,
             onChanged: (value) async {
-              if (value && ref.read(settingsProvider).reminderNotifications) {
-                await NotificationService().requestPermission();
-                await NotificationService().requestExactAlarmPermission();
+              if (value) {
+                final granted = await ref
+                    .read(settingsProvider.notifier)
+                    .prepareForReminder();
                 if (!context.mounted) return;
+                if (!granted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.notificationsBlocked)),
+                  );
+                }
               }
               await repository.updateDhikrReminder(
                 dhikrId: dhikr.id,

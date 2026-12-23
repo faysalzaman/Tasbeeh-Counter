@@ -457,4 +457,20 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get restartToUpdate => 'دوبارہ شروع کریں';
+
+  @override
+  String get shareApp => 'ایپ شیئر کریں';
+
+  @override
+  String get shareAppSubtitle =>
+      'اپنے گھر والوں اور دوستوں کو اللہ کے ذکر کی دعوت دیں';
+
+  @override
+  String shareAppMessage(String url) {
+    return 'السلام علیکم! روزانہ ذکر و اذکار کے لیے «ڈیجیٹل تسبیح» ایپ آزمائیں، بالکل مفت:\n$url';
+  }
+
+  @override
+  String get notificationsBlocked =>
+      'اس ایپ کی اطلاعات بند ہیں۔ یہ یاد دہانی حاصل کرنے کے لیے فون کی سیٹنگز میں اجازت دیں۔';
 }

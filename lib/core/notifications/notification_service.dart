@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -213,6 +214,27 @@ class NotificationService {
       debugPrint('$stack');
       return false;
     }
+  }
+
+  static const _exactAlarmAskedKey = 'hasRequestedExactAlarmPermission';
+
+  /// Call when the user turns a reminder ON (never at startup). Asks for the
+  /// notification permission and, once per install, for exact-alarm access.
+  /// Without exact alarms reminders still fire, just a few minutes late.
+  /// Returns whether notifications may be shown.
+  Future<bool> prepareForReminder() async {
+    if (!_initialized && !await initialize()) return false;
+    final granted =
+        await areNotificationsEnabled() || await requestPermission();
+    if (!granted) return false;
+    if (!await canScheduleExactAlarms()) {
+      final preferences = await SharedPreferences.getInstance();
+      if (!(preferences.getBool(_exactAlarmAskedKey) ?? false)) {
+        await preferences.setBool(_exactAlarmAskedKey, true);
+        await requestExactAlarmPermission();
+      }
+    }
+    return true;
   }
 
   /// Checks whether the app can schedule exact alarms on Android 12+.

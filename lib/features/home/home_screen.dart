@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/localization/l10n_extension.dart';
 import '../../core/notifications/notification_service.dart';
+import '../../core/share/share_app.dart';
 import '../../providers/dhikr_provider.dart';
 import '../../router/app_router.dart';
 import '../../widgets/custom_buttons.dart';
@@ -54,7 +55,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const GreetingWidget(),
+                    const Expanded(child: GreetingWidget()),
+                    Builder(
+                      builder: (buttonContext) => AppIconButton(
+                        icon: Iconsax.share,
+                        onPressed: () =>
+                            shareApp(buttonContext, source: 'home'),
+                        tooltip: l10n.shareApp,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     AppIconButton(
                       icon: Iconsax.setting,
                       onPressed: () => context.push(AppRoutes.settings),

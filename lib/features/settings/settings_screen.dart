@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/localization/l10n_extension.dart';
 import '../../core/notifications/notification_service.dart';
+import '../../core/share/share_app.dart';
 import '../../providers/settings_provider.dart';
 import '../../providers/dhikr_provider.dart';
 import '../../widgets/custom_buttons.dart';
@@ -53,11 +54,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _requestNotificationPermission() async {
-    final granted = await NotificationService().requestPermission();
+    final granted = await NotificationService().prepareForReminder();
     if (!mounted) return;
     setState(() => _notificationsEnabled = granted);
     if (granted) {
-      await NotificationService().requestExactAlarmPermission();
       await ref.read(dhikrRepositoryProvider).syncAllReminders();
     }
   }
@@ -316,6 +316,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           SettingsGroupCard(
             title: l10n.app,
             children: [
+              Builder(
+                // Own context so the iPad share popover anchors to this row.
+                builder: (tileContext) => ListTile(
+                  leading: Icon(
+                    Iconsax.share,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(l10n.shareApp),
+                  subtitle: Text(l10n.shareAppSubtitle),
+                  trailing: const Icon(Iconsax.arrow_right_3),
+                  onTap: () => shareApp(tileContext),
+                ),
+              ),
+              const Divider(height: 1),
               ListTile(
                 leading: const Icon(Iconsax.star),
                 title: Text(l10n.rateApp),

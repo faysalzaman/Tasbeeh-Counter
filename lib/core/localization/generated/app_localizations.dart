@@ -951,6 +951,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restart'**
   String get restartToUpdate;
+
+  /// No description provided for @shareApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share App'**
+  String get shareApp;
+
+  /// No description provided for @shareAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite family and friends to remember Allah'**
+  String get shareAppSubtitle;
+
+  /// No description provided for @shareAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu Alaikum! I use Digital Tasbeeh for my daily dhikr and azkar. Try it for free:\n{url}'**
+  String shareAppMessage(String url);
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for this app. Allow them in your phone settings to receive this reminder.'**
+  String get notificationsBlocked;
 }
 
 class _AppLocalizationsDelegate

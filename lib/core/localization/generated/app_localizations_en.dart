@@ -460,4 +460,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restartToUpdate => 'Restart';
+
+  @override
+  String get shareApp => 'Share App';
+
+  @override
+  String get shareAppSubtitle => 'Invite family and friends to remember Allah';
+
+  @override
+  String shareAppMessage(String url) {
+    return 'Assalamu Alaikum! I use Digital Tasbeeh for my daily dhikr and azkar. Try it for free:\n$url';
+  }
+
+  @override
+  String get notificationsBlocked =>
+      'Notifications are turned off for this app. Allow them in your phone settings to receive this reminder.';
 }

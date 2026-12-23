@@ -35,14 +35,9 @@ void main() async {
   await _guard('haptics', HapticsService().initialize);
   await _guard('notifications', NotificationService().initialize);
 
-  // Request notification permission (Android 13+ / iOS) only when the user
-  // wants reminders. Reminders are synced after the first frame (app.dart).
-  if (LocalStorage.instance.getSettings().reminderNotifications) {
-    await _guard(
-      'notification permission',
-      NotificationService().requestPermission,
-    );
-  }
+  // Notification permission is NOT requested at launch: it is asked for the
+  // first time the user turns a reminder on (NotificationService
+  // .prepareForReminder). Reminders are synced after the first frame.
 
   // Deep-link: tapping a dhikr reminder while the app is running opens that
   // dhikr's counter.

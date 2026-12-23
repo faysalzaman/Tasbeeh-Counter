@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/localization/l10n_extension.dart';
 import '../../models/dhikr.dart';
-import '../../core/notifications/notification_service.dart';
 import '../../providers/settings_provider.dart';
 import '../../models/dhikr_progress.dart';
 import '../../models/dhikr_schedule.dart';
@@ -34,7 +33,8 @@ class _CreateWazifaScreenState extends ConsumerState<CreateWazifaScreen> {
   final _notesController = TextEditingController();
 
   bool _repeatEnabled = false;
-  bool _reminderEnabled = true;
+  // Off until the user opts in; reminders are never on by default.
+  bool _reminderEnabled = false;
   TimeOfDay? _reminderTime;
   DateTime? _startDate;
   DhikrSchedule? _schedule;
@@ -120,11 +120,18 @@ class _CreateWazifaScreenState extends ConsumerState<CreateWazifaScreen> {
     if (_isSaving || !_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
     try {
-      if (_reminderEnabled &&
-          ref.read(settingsProvider).reminderNotifications) {
-        await NotificationService().requestPermission();
-        await NotificationService().requestExactAlarmPermission();
+      // Ask for notification permission only now that the user has turned
+      // a reminder on, and only if this save actually enables one.
+      if (_reminderEnabled) {
+        final messenger = ScaffoldMessenger.of(context);
+        final blockedMessage = context.l10n.notificationsBlocked;
+        final granted = await ref
+            .read(settingsProvider.notifier)
+            .prepareForReminder();
         if (!mounted) return;
+        if (!granted) {
+          messenger.showSnackBar(SnackBar(content: Text(blockedMessage)));
+        }
       }
 
       final name = _nameController.text.trim();

@@ -457,4 +457,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restartToUpdate => 'إعادة التشغيل';
+
+  @override
+  String get shareApp => 'شارك التطبيق';
+
+  @override
+  String get shareAppSubtitle => 'ادعُ أهلك وأصدقاءك إلى ذكر الله';
+
+  @override
+  String shareAppMessage(String url) {
+    return 'السلام عليكم! أستخدم تطبيق «تسبيح رقمي» لأذكاري اليومية. جرّبه مجانًا:\n$url';
+  }
+
+  @override
+  String get notificationsBlocked =>
+      'الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات الهاتف لتصلك هذه التذكيرات.';
 }

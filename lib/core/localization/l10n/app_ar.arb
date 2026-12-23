@@ -148,5 +148,10 @@
   "notificationReminderBody": "حان وقت ذكرك: {name}",
   "couldNotOpenLink": "تعذر فتح الرابط",
   "updateDownloaded": "تم تنزيل تحديث جديد.",
-  "restartToUpdate": "إعادة التشغيل"
+  "restartToUpdate": "إعادة التشغيل",
+
+  "shareApp": "شارك التطبيق",
+  "shareAppSubtitle": "ادعُ أهلك وأصدقاءك إلى ذكر الله",
+  "shareAppMessage": "السلام عليكم! أستخدم تطبيق «تسبيح رقمي» لأذكاري اليومية. جرّبه مجانًا:\n{url}",
+  "notificationsBlocked": "الإشعارات متوقفة لهذا التطبيق. فعّلها من إعدادات الهاتف لتصلك هذه التذكيرات."
 }

@@ -7,7 +7,16 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val keystorePropertiesFile = rootProject.file("key.properties")
+// Signing secrets live OUTSIDE the project so they never end up in git or in
+// a zipped copy of the source. Lookup order:
+//   1. $TESBEEH_KEY_PROPERTIES (e.g. on CI)
+//   2. ~/.android-keystores/tesbeeh_counter/key.properties
+//   3. android/key.properties (legacy; gitignored)
+val keystorePropertiesFile = listOfNotNull(
+    System.getenv("TESBEEH_KEY_PROPERTIES")?.let { file(it) },
+    file("${System.getProperty("user.home")}/.android-keystores/tesbeeh_counter/key.properties"),
+    rootProject.file("key.properties"),
+).firstOrNull { it.exists() } ?: rootProject.file("key.properties")
 val keystoreProperties = Properties()
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
@@ -55,6 +64,10 @@ android {
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
+                logger.warn(
+                    "WARNING: no key.properties found — release build is signed " +
+                        "with the DEBUG key and will be rejected by Play Console."
+                )
                 signingConfigs.getByName("debug")
             }
             isMinifyEnabled = true

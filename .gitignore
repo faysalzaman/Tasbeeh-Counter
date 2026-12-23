@@ -35,6 +35,12 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Signing secrets — never commit (see android/app/build.gradle.kts)
+*.jks
+*.keystore
+key.properties
+*.pem
+
 # Symbolication related
 app.*.symbols
 

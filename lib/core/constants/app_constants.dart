@@ -15,6 +15,12 @@ class AppConstants {
   static const String appStoreId = 'com.sairatec.tesbeeh_counter';
   static const String packageName = 'com.sairatec.tesbeeh_counter';
   static const String developerName = 'BrotherCoders';
+
+  /// Play Store link for sharing. The UTM referrer lets Play Console's
+  /// acquisition report attribute installs to in-app sharing.
+  static String playStoreShareUrl(String source) =>
+      'https://play.google.com/store/apps/details?id=$packageName'
+      '&referrer=utm_source%3Dapp_share%26utm_medium%3D$source';
   static const String privacyPolicyUrl =
       'https://docs.google.com/document/d/1AqEvC4Eq5Kiva1cQmF5B-l-Yq92vaVTNKQcxKB65J60/edit?usp=sharing';
 
@@ -57,7 +63,7 @@ class AppConstants {
       'recommendedTimes': ['After Salah', 'Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '13:00',
     },
 
@@ -92,7 +98,7 @@ class AppConstants {
       'recommendedTimes': ['After Salah', 'Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '13:15',
     },
 
@@ -128,7 +134,7 @@ class AppConstants {
       'recommendedTimes': ['Before sleeping', 'Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '21:30',
     },
 
@@ -161,7 +167,7 @@ class AppConstants {
       'recommendedTimes': ['Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '14:30',
     },
 
@@ -201,7 +207,7 @@ class AppConstants {
       'recommendedTimes': ['Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '10:30',
     },
 
@@ -240,7 +246,7 @@ class AppConstants {
       'recommendedTimes': ['Morning', 'Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '07:30',
     },
 
@@ -275,7 +281,7 @@ class AppConstants {
       'recommendedTimes': ['Friday', 'Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '15:30',
     },
 
@@ -316,7 +322,7 @@ class AppConstants {
       'recommendedTimes': ['Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '11:30',
     },
 
@@ -360,7 +366,7 @@ class AppConstants {
       'recommendedTimes': ['Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '16:00',
     },
 
@@ -402,7 +408,7 @@ class AppConstants {
       'recommendedTimes': ['Any time'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '18:30',
     },
 
@@ -438,7 +444,7 @@ class AppConstants {
       'recommendedTimes': ['When needed'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '20:00',
     },
 
@@ -482,7 +488,7 @@ class AppConstants {
       'recommendedTimes': ['Before sleeping', 'After Salah'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '21:00',
     },
 
@@ -539,7 +545,7 @@ class AppConstants {
       'recommendedTimes': ['Before sleeping'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '22:00',
     },
 
@@ -575,7 +581,7 @@ class AppConstants {
       'recommendedTimes': ['Friday'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '09:00',
     },
 
@@ -618,7 +624,7 @@ class AppConstants {
       'recommendedTimes': ['Morning', 'Evening'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '06:30',
     },
 
@@ -686,7 +692,7 @@ class AppConstants {
       'recommendedTimes': ['After Salah'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '13:30',
     },
 
@@ -741,7 +747,7 @@ class AppConstants {
       'recommendedTimes': ['Morning'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '06:00',
     },
 
@@ -796,7 +802,7 @@ class AppConstants {
       'recommendedTimes': ['Evening'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '17:30',
     },
 
@@ -850,7 +856,7 @@ class AppConstants {
       'recommendedTimes': ['Friday', 'After Asr'],
       'isDefault': true,
       'isCustom': false,
-      'reminderEnabled': true,
+      'reminderEnabled': false,
       'reminderTime': '16:30',
     },
   ];

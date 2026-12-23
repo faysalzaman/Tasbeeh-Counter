@@ -56,10 +56,22 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     state = _repository.getSettings();
   }
 
+  /// Call when the user turns ON a single dhikr's reminder. Asks for
+  /// permission at that moment and switches the global reminder setting on
+  /// too, so the new reminder isn't silently suppressed. Returns whether
+  /// notifications are allowed.
+  Future<bool> prepareForReminder() async {
+    final granted = await NotificationService().prepareForReminder();
+    if (!state.reminderNotifications) {
+      await _repository.updateReminderNotifications(true);
+      state = _repository.getSettings();
+    }
+    return granted;
+  }
+
   Future<void> updateReminderNotifications(bool enabled) async {
     if (enabled) {
-      await NotificationService().requestPermission();
-      await NotificationService().requestExactAlarmPermission();
+      await NotificationService().prepareForReminder();
     }
     await _repository.updateReminderNotifications(enabled);
     state = _repository.getSettings();

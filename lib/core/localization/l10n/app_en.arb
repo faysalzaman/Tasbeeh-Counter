@@ -165,5 +165,11 @@
   "notificationReminderBody": "It's time for your dhikr: {name}",
   "couldNotOpenLink": "Could not open the link",
   "updateDownloaded": "An update has been downloaded.",
-  "restartToUpdate": "Restart"
+  "restartToUpdate": "Restart",
+
+  "shareApp": "Share App",
+  "shareAppSubtitle": "Invite family and friends to remember Allah",
+  "shareAppMessage": "Assalamu Alaikum! I use Digital Tasbeeh for my daily dhikr and azkar. Try it for free:\n{url}",
+  "@shareAppMessage": {"placeholders": {"url": {"type": "String"}}},
+  "notificationsBlocked": "Notifications are turned off for this app. Allow them in your phone settings to receive this reminder."
 }
